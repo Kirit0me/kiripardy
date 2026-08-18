@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Kiripardy (NextJS customizable Local Hosting Jeopardy Creator)
 
-## Getting Started
+yeah whatever, make a jeopardy on ppt if u cant use this idc
 
-First, run the development server:
+AI Generated Motivated Text Below: 
+---
+
+## ✨ Features
+
+- 🎮 **Dynamic Board & Clues**: Automatically generates categories and point rows based on your config.
+- 🎨 **Full Theme Customization**: Change accent colors, fonts, and dark mode backgrounds in one place.
+- 🎬 **Multi-Media Clues**: Native support for **Audio tracks (`.mp3`)**, **Videos (`.mp4`)**, **Single Images**, **Multi-Image Galleries**, and **Plain Text**.
+- 👥 **3-Player Manual Scoreboard**:
+  - Direct point entry (type any number directly).
+  - Quick `+100` / `-100` adjustment buttons.
+  - Editable player/team names.
+  - State persistence via `localStorage`.
+- 🏆 **Standalone Final Jeopardy**: Configurable round for wagers, final clues, or custom challenge formats.
+- ⚡ **Auto Silhouette Generator**: Included Python/OpenCV script to turn character art into silhouette question clues.
+
+---
+
+## 🚀 Quick Start
+
+### 1. Clone & Install Dependencies
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+git clone [URL in Question](https://github.com/Kirit0me/kiripardy.git)
+cd nextjs-jeopardy
+npm install
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+├── app/
+│   ├── layout.js                 # Global font, background, and state provider
+│   ├── page.js                   # Dynamic Jeopardy Board & Scoreboard
+│   ├── final-jeopardy/
+│   │   └── page.js               # Final Jeopardy Screen
+│   └── [category]/
+│       └── [points]/
+│           ├── page.js           # Dynamic Question Screen
+│           └── answer/
+│               └── page.js       # Dynamic Answer Screen
+├── components/
+│   └── MediaRenderer.js          # Handles Audio, Video, Images & Text
+├── context/
+│   └── GameContext.js            # Scoreboard state & answered clue tracking
+├── data/
+│   └── gameData.js               # SINGLE SOURCE OF TRUTH (Config & Clues)
+├── public/
+│   ├── bg.jpg                    # Default background image (Ik I have a goated one)
+│   ├── audio/                    # MP3 audio clips
+│   ├── videos/                   # MP4 video clips
+│   └── images/                   # JPG/PNG clue & answer images
+└── scripts/
+    └── sil.py     # Python silhouette generation tool

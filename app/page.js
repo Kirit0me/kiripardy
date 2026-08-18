@@ -1,69 +1,145 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import { useGame } from "@/context/GameContext";
+
+export default function JeopardyBoard() {
+  const {
+    theme,
+    categories,
+    pointTiers,
+    finalJeopardy,
+    players,
+    answeredClues,
+    adjustScore,
+    setScoreDirect,
+    setPlayerName,
+    resetGame,
+  } = useGame();
+
+  const accent = theme?.accentColor || "#facc15";
+  const boardBg = theme?.boardBg || "rgba(24, 24, 27, 0.95)";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div
+      className="min-h-screen flex flex-col justify-between p-6"
+      style={{ "--accent": accent }}
+    >
+      <header className="text-center mb-6">
+        <h1
+          className="text-5xl md:text-7xl font-black uppercase tracking-wider drop-shadow-lg"
+          style={{ color: accent }}
+        >
+          {theme?.title || "Jeopardy"}
+        </h1>
+      </header>
+
+      {/* Grid */}
+      <main
+        className="w-full max-w-7xl mx-auto grid gap-3 mb-6"
+        style={{
+          gridTemplateColumns: `repeat(${categories?.length || 6}, minmax(0, 1fr))`,
+        }}
+      >
+        {categories?.map((cat) => (
+          <div
+            key={cat.id}
+            className="h-24 md:h-28 border-2 border-zinc-700 rounded-xl flex items-center justify-center p-2 text-center text-xs md:text-sm font-bold uppercase shadow-lg overflow-hidden"
+            style={{ backgroundColor: boardBg, color: accent }}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+            {cat.name}
+          </div>
+        ))}
+
+        {pointTiers?.map((points) =>
+          categories?.map((cat) => {
+            const clueKey = `${cat.id}-${points}`;
+            const isAnswered = answeredClues?.includes(clueKey);
+            const hasClue = !!cat.clues?.[points];
+
+            return (
+              <div
+                key={clueKey}
+                className="aspect-video border-2 border-zinc-800 rounded-xl overflow-hidden flex items-center justify-center group transition-all"
+                style={{ backgroundColor: boardBg }}
+              >
+                {!hasClue || isAnswered ? (
+                  <div className="w-full h-full bg-black/60 opacity-30" />
+                ) : (
+                  <Link
+                    href={`/${cat.id}/${points}`}
+                    className="w-full h-full flex items-center justify-center text-2xl md:text-4xl font-black transition-colors duration-150 group-hover:bg-[var(--accent)] group-hover:text-black"
+                    style={{ color: accent }}
+                  >
+                    ${points}
+                  </Link>
+                )}
+              </div>
+            );
+          })
+        )}
       </main>
+
+      {/* Final Jeopardy */}
+      <div className="text-center mb-6">
+        <Link
+          href="/final-jeopardy"
+          className="inline-block px-8 py-3 rounded-2xl font-black uppercase text-xl text-black hover:opacity-90 transition-all shadow-lg"
+          style={{ backgroundColor: accent }}
+        >
+          {finalJeopardy?.title || "Final Jeopardy"} →
+        </Link>
+      </div>
+
+      {/* Scoreboard */}
+      <footer
+        className="max-w-4xl w-full mx-auto border-2 rounded-2xl p-4 shadow-2xl backdrop-blur-md"
+        style={{ backgroundColor: boardBg, borderColor: `${accent}80` }}
+      >
+        <div className="grid grid-cols-3 gap-4 divide-x divide-zinc-800">
+          {players?.map((player) => (
+            <div key={player.id} className="flex flex-col items-center px-2">
+              <input
+                type="text"
+                value={player.name}
+                onChange={(e) => setPlayerName(player.id, e.target.value)}
+                className="bg-transparent text-center font-bold text-lg focus:outline-none focus:border-b mb-1 w-full max-w-[140px]"
+                style={{ color: accent, borderColor: accent }}
+              />
+
+              <div className="flex items-center text-2xl md:text-3xl font-black text-emerald-400 my-1">
+                <span>$</span>
+                <input
+                  type="number"
+                  value={player.score}
+                  onChange={(e) => setScoreDirect(player.id, e.target.value)}
+                  className="bg-transparent text-center font-black w-28 focus:outline-none focus:bg-zinc-800 rounded"
+                />
+              </div>
+
+              <div className="flex gap-1.5 mt-1">
+                <button
+                  onClick={() => adjustScore(player.id, -100)}
+                  className="bg-rose-800 hover:bg-rose-700 px-2 py-0.5 rounded text-xs font-bold"
+                >
+                  -100
+                </button>
+                <button
+                  onClick={() => adjustScore(player.id, 100)}
+                  className="bg-emerald-800 hover:bg-emerald-700 px-2 py-0.5 rounded text-xs font-bold"
+                >
+                  +100
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="text-right mt-2">
+          <button onClick={resetGame} className="text-xs text-zinc-500 hover:text-zinc-300 underline">
+            Reset Game
+          </button>
+        </div>
+      </footer>
     </div>
   );
 }

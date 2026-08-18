@@ -39,3 +39,24 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Live Jeopardy Data (keep data/gameData.example.js tracked instead)
+data/gameData.js
+
+# Heavy Media Files (Images, Audio, Video)
+public/images/*
+!public/images/.gitkeep
+
+public/audio/*
+!public/audio/.gitkeep
+
+public/videos/*
+!public/videos/.gitkeep
+
+# Background asset (optional if you want it ignored)
+public/bg.jpg
+
+# Python silhouette processing cache
+__pycache__/
+*.py[cod]
+*$py.class
