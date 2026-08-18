@@ -40,8 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Live Jeopardy Data (keep data/gameData.example.js tracked instead)
-data/gameData.js
+# Live Jeopardy Data (keep data/gameData.example.jsx tracked instead)
+data/gameData.jsx
 
 # Heavy Media Files (Images, Audio, Video)
 public/images/*
