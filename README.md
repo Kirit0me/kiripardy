@@ -25,10 +25,16 @@ AI Generated Motivated Text Below:
 ### 1. Clone & Install Dependencies
 
 ```bash
-git clone [URL in Question](https://github.com/Kirit0me/kiripardy.git)
+git clone [URL](https://github.com/Kirit0me/kiripardy.git)
 cd nextjs-jeopardy
 npm install
+```
 
+### 2. Folder Structure
+
+I have given samples to start with, there are lot of customizations there and can be added, please do fork and try and give PRs if you like it.
+
+```
 
 ├── app/
 │   ├── layout.js                 # Global font, background, and state provider
@@ -53,3 +59,9 @@ npm install
 │   └── images/                   # JPG/PNG clue & answer images
 └── scripts/
     └── sil.py     # Python silhouette generation tool
+
+```
+
+### 1. Run
+
+``` npm run dev ```
